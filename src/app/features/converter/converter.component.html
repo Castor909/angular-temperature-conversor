@@ -1,0 +1,36 @@
+<section class="converter-card">
+	<h2>Convert temperature</h2>
+
+	<form [formGroup]="form" (ngSubmit)="onSubmit()" class="converter-form">
+		<label for="value">Value</label>
+		<input
+			id="value"
+			type="text"
+			inputmode="decimal"
+			formControlName="value"
+			placeholder="0.00"
+			(input)="clearResult()"
+		/>
+		<small class="error" *ngIf="valueControl.invalid && valueControl.touched">
+			Enter a valid number.
+		</small>
+
+		<label for="from">From</label>
+		<select id="from" formControlName="from" (change)="clearResult()">
+			<option [ngValue]="null" disabled>Select source unit</option>
+			<option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
+		</select>
+
+		<label for="to">To</label>
+		<select id="to" formControlName="to" (change)="clearResult()">
+			<option [ngValue]="null" disabled>Select target unit</option>
+			<option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
+		</select>
+
+		<button type="submit" [disabled]="form.invalid">Convert</button>
+	</form>
+
+	<p class="result" *ngIf="result">
+		{{ result.input }} {{ result.from }} = <strong>{{ result.output }}</strong> {{ result.to }}
+	</p>
+</section>

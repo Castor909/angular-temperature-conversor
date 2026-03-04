@@ -1,23 +1,79 @@
-# Conversor de temperatura con Angular
+# Angular Temperature Converter
 
-Usando como guía los todos los ficheros markdown del repositorio como por ejemplo:
+Simple Angular application built with standalone components and reactive forms.
 
-- [https://github.com/maximofernandezriera/angular-firebase-todo-app/blob/main/README.md](https://github.com/maximofernandezriera/conversor-temperatura/blob/master/docs/presentacion.md) 
+## Features
 
+- Convert values between Celsius, Fahrenheit, and Kelvin.
+- Reactive form with validation (required fields and numeric input pattern).
+- Rounded output to 2 decimal places.
+- Unit tests for business logic and component behavior.
+- English user interface.
 
-Deberéis sumergiros en los formularios de Angular.La aplicación que hemos trabajado en clase la podéis encontrar en:
+## Tech Stack
 
-- [https://github.com/maximofernandezriera/angular-firebase-todo-app](https://maximofernandezriera.github.io/conversor-temperatura/) 
+- Angular 18 (standalone)
+- TypeScript
+- SCSS
+- Jasmine + Karma
 
+## Run Locally
 
-# Formato de entrega:
+Install dependencies:
 
-  - Vuestra propuesta de proyecto, resolviendo a la pregunta:  "¿Qué construirías ahora con Angular?" de la documentación.
-  - Para la generación de la documentación está permitida el uso (pero no el abuso) de algunas IAs siempre y cuando reviséis lo que entregáis.
-  - El código fuente del proyecto.
-  - Algunas imágenes del funcionamiento de vuestro proyecto en local o en github pages (esto último es totalmente voluntario).
-  - 
- 
- # Fecha de entrega
+```bash
+npm install
+```
 
-  - El lunes 20 de octubre a las 23:59 h.
+Start development server:
+
+```bash
+npm start
+```
+
+Open `http://localhost:4200`.
+
+## Tests
+
+Run unit tests:
+
+```bash
+npm test
+```
+
+Note: tests run with Karma using a bundled headless Chromium provided by `puppeteer`.
+You do not need to install system Chrome manually.
+
+## Build
+
+Create production build:
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+- `src/app/features/converter` — converter UI (form + result rendering)
+- `src/app/core/temperature.service.ts` — conversion formulas
+- `src/app/app.component.*` — root shell and integration
+
+## What would I build now with Angular?
+
+I would build a **Personal Learning Dashboard**:
+
+- A planner to organize weekly study goals.
+- A progress tracker for courses, books, and practice sessions.
+- A habit heatmap to visualize consistency.
+- Notes and quick reflections per learning block.
+
+Why this project:
+
+- It is practical and personally useful every day.
+- It scales well from MVP to advanced features (authentication, charts, cloud sync).
+- It is perfect to practice Angular fundamentals and next-level concepts:
+	- forms and validation,
+	- reusable standalone components,
+	- state handling,
+	- data persistence,
+	- route guards and user workflows.
